@@ -1,0 +1,45 @@
+{
+  "name": "gestek-voltstock",
+  "productName": "GESTek",
+  "version": "1.0.0",
+  "description": "GESTek - Gestao de Empresa de Engenharia Eletrica (com Armazem VoltStock integrado)",
+  "author": "GESTek",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gestek.app",
+    "productName": "GESTek",
+    "files": [
+      "main.js",
+      "index.html",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GESTek"
+    }
+  }
+}

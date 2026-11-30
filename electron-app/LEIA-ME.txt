@@ -1,0 +1,60 @@
+GESTek — Aplicação de Ambiente de Trabalho (Electron) para Windows 11
+======================================================================
+
+Este pacote transforma a aplicação web GESTek (com o armazém VoltStock
+integrado) numa aplicação instalável do Windows 11, com ícone, janela
+própria e atalho no ambiente de trabalho/menu Iniciar.
+
+Como esta tarefa foi preparada num ambiente sem acesso à internet, o
+instalador .exe NÃO pôde ser compilado aqui. Este pacote contém o
+projeto Electron completo e pronto; falta apenas um passo (download
+automático do Electron), que tem de ser feito num computador com
+internet. Qualquer computador serve — não precisa de ser o mesmo
+Windows 11 onde a aplicação final vai correr.
+
+PASSO A PASSO (10 a 15 minutos, uma única vez)
+------------------------------------------------
+
+1. Instale o Node.js (versão LTS) se ainda não tiver:
+   https://nodejs.org  → descarregar e instalar normalmente (Next, Next, Finish).
+
+2. Extraia este .zip para uma pasta, por exemplo:
+   C:\GESTek-App
+
+3. Abra o "Prompt de Comando" ou "PowerShell" nessa pasta
+   (na pasta aberta no Explorador, escreva "cmd" na barra de endereço
+   e pressione Enter).
+
+4. Instale as dependências (só precisa de fazer isto uma vez):
+       npm install
+
+5. Gere o instalador para Windows:
+       npm run dist
+
+6. Quando terminar, abra a pasta "release" que foi criada. Vai encontrar:
+   - "GESTek Setup 1.0.0.exe"   → instalador normal (recomendado)
+   - "GESTek 1.0.0.exe"         → versão portátil (não precisa instalar,
+                                   basta copiar e executar em qualquer PC)
+
+7. Dê o instalador a quem for usar a aplicação no Windows 11. Ao instalar,
+   fica um atalho "GESTek" no Ambiente de Trabalho e no Menu Iniciar.
+
+ATUALIZAR A APLICAÇÃO NO FUTURO
+------------------------------------------------
+Sempre que eu (Claude) atualizar a aplicação GESTek-VoltStock.html com
+novas funcionalidades, basta substituir o ficheiro "index.html" desta
+pasta pelo novo ficheiro e repetir apenas o passo 5 (npm run dist) —
+não é preciso repetir o "npm install".
+
+NOTAS IMPORTANTES
+------------------------------------------------
+- Os dados (clientes, orçamentos, relatórios, frota, armazém, etc.)
+  ficam guardados automaticamente no próprio computador onde a
+  aplicação instalada é usada (tal como acontecia no browser). Não há
+  sincronização entre computadores diferentes — cada instalação tem os
+  seus próprios dados, a não ser que exporte/importe manualmente.
+- Se reinstalar a aplicação numa pasta diferente ou noutro computador,
+  os dados não são transferidos automaticamente.
+- O ícone da aplicação (um raio, em tema azul) está em build/icon.ico
+  e pode ser substituído por outro ficheiro .ico se preferir um logótipo
+  próprio da empresa — basta substituir esse ficheiro antes do passo 5.
