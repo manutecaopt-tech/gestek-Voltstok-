@@ -34,6 +34,16 @@ aplicação de ambiente de trabalho) através de `localStorage`.
    quiser gerar um novo instalador Windows.
 3. Faça commit e push das alterações.
 
+## Para quem (ou que IA) for continuar o desenvolvimento
+
+- **`CLAUDE.md`** / **`AGENTS.md`** — regras do projeto, convenções de
+  código e checklist de validação a correr antes de qualquer commit.
+- **`docs/CODE_SPLITTING.md`** — plano para separar o ficheiro HTML
+  único em módulos geríveis, sem perder a capacidade de o abrir
+  diretamente num browser.
+- **`docs/PERFORMANCE.md`** — boas práticas de performance específicas
+  deste projeto (re-renderização, Chart.js, `localStorage`, imagens).
+
 ## Aviso
 
 Os dados são guardados localmente (no browser, ou no computador onde a
